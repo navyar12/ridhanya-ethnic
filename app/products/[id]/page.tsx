@@ -191,13 +191,23 @@ export default function ProductDetailsPage() {
             </div>
 
             <div className="flex items-center gap-2 mt-4">
-              <span className="text-xl font-semibold text-[#5B0D22]">
-                {`Rs.${product.sellingPrice.toFixed(2)}`}
-              </span>
-              <span className="text-md text-[#5B0D22] line-through">
-                {`Rs.${product.actualPrice.toFixed(2)}`}
-              </span>
+              {product.sellingPrice === 0 ? (
+                <span className="text-md font-medium text-[#5B0D22]">
+                  Please check with us for the latest price, as prices may vary.
+                </span>
+              ) : (
+                <>
+                  <span className="text-xl font-semibold text-[#5B0D22]">
+                    {`Rs.${product.sellingPrice.toFixed(2)}`}
+                  </span>
+                  <span className="text-md text-[#5B0D22] line-through">
+                    {`Rs.${product.actualPrice.toFixed(2)}`}
+                  </span>
+                </>
+              )}
             </div>
+
+
 
             <div className="md:hidden" >
               <Tabs product={{ description: product.description, blouse: product.blouse, washCare: product.washCare, shippingReturns: product.shippingReturns }} />
