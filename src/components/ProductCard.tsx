@@ -34,12 +34,20 @@ export default function ProductCard({
         </h3>
 
         <div className="flex items-center gap-2 mt-2">
-          <span className="text-md font-semibold text-[#5B0D22]">
-            {`Rs.${product.sellingPrice.toFixed(2)}`}
-          </span>
-          <span className="text-sm text-[#5B0D22] line-through">
-            {`Rs.${product.actualPrice.toFixed(2)}`}
-          </span>
+          {!product.sellingPrice ? (
+            <span className="text-sm font-medium text-[#5B0D22]">
+              Please check with us for the latest price, as prices may vary.
+            </span>
+          ) : (
+            <>
+              <span className="text-md font-semibold text-[#5B0D22]">
+                {`Rs.${product.sellingPrice.toFixed(2)}`}
+              </span>
+              <span className="text-sm text-[#5B0D22] line-through">
+                {`Rs.${product.actualPrice.toFixed(2)}`}
+              </span>
+            </>
+          )}
         </div>
 
         <Link

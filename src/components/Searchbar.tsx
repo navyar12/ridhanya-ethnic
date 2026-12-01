@@ -111,18 +111,28 @@ export default function Searchbar({
                 />
 
                 <div>
-                <p className="text-[#000000] line-clamp-2">{product.name}</p>
-                <p className="text-sm text-gray-500">
-                    {product.productCode}
-                </p>
-                <div className="flex items-center gap-2 mt-2">
-                  <span className="text-md font-semibold text-[#5B0D22]">
-                    {`Rs.${product.sellingPrice.toFixed(2)}`}
-                  </span>
-                  <span className="text-sm text-[#5B0D22] line-through">
-                    {`Rs.${product.actualPrice.toFixed(2)}`}
-                  </span>
-                </div>
+                  <p className="text-[#000000] line-clamp-2">{product.name}</p>
+                  <p className="text-sm text-gray-500">
+                      {product.productCode}
+                  </p>
+
+                  <div className="flex items-center gap-2 mt-2">
+                    {product.sellingPrice === 0 ? (
+                      <span className="text-sm font-medium text-[#5B0D22]">
+                        Please check with us for the latest price, as prices may vary.
+                      </span>
+                    ) : (
+                      <>
+                        <span className="text-md font-semibold text-[#5B0D22]">
+                          {`Rs.${product.sellingPrice.toFixed(2)}`}
+                        </span>
+                        <span className="text-sm text-[#5B0D22] line-through">
+                          {`Rs.${product.actualPrice.toFixed(2)}`}
+                        </span>
+                      </>
+                    )}
+                  </div>
+
                 </div>
             </Link>
             ))}
@@ -200,13 +210,22 @@ export default function Searchbar({
                 <div>
                     <p className="font-medium line-clamp-2">{product.name}</p>
                     <p className="font-medium text-[#6a7282]">{product.productCode}</p>
+
                     <div className="flex items-center gap-2 mt-2">
-                      <span className="text-md font-semibold text-[#5B0D22]">
-                        {`Rs.${product.sellingPrice.toFixed(2)}`}
-                      </span>
-                      <span className="text-sm text-[#5B0D22] line-through">
-                        {`Rs.${product.actualPrice.toFixed(2)}`}
-                      </span>
+                      {product.sellingPrice > 0 ? (
+                        <>
+                          <span className="text-md font-semibold text-[#5B0D22]">
+                            {`Rs.${product.sellingPrice.toFixed(2)}`}
+                          </span>
+                          <span className="text-sm text-[#5B0D22] line-through">
+                            {`Rs.${product.actualPrice.toFixed(2)}`}
+                          </span>
+                        </>
+                      ) : (
+                        <span className="text-sm font-medium text-[#5B0D22]">
+                          Please check with us for the latest price, as prices may vary.
+                        </span>
+                      )}
                     </div>
                 </div>
                 </Link>
